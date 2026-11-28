@@ -68,7 +68,7 @@ export default function ForeignParticipationForm({ structure, onSuccess }: Props
         additionalNotes,
       });
 
-      await serviceRequestService.submit(payload);
+      await serviceRequestService.submitBusinessRegistration(payload);
 
       onSuccess({
         fullName: directors[0]?.fullName || foreignShareholders[0]?.fullName,

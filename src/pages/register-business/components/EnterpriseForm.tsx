@@ -70,7 +70,7 @@ export default function EnterpriseForm({ onSuccess }: Props) {
         partners,
       });
 
-      await serviceRequestService.submit(payload);
+      await serviceRequestService.submitBusinessRegistration(payload);
 
       onSuccess({
         fullName: firstPartner.fullName,

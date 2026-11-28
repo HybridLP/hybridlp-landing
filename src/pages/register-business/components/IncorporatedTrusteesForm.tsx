@@ -75,7 +75,7 @@ export default function IncorporatedTrusteesForm({ structure, onSuccess }: Props
         additionalNotes,
       });
 
-      await serviceRequestService.submit(payload);
+      await serviceRequestService.submitBusinessRegistration(payload);
 
       onSuccess({
         fullName: chairman.fullName || trustees[0].fullName,

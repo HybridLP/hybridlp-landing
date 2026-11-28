@@ -42,13 +42,16 @@ export default function BookConsultation() {
     setLoading(true);
 
     try {
-      await serviceRequestService.submit({
-        type: "consultation",
+      await serviceRequestService.submitConsultation({
         fullName: formData.fullName,
         email: formData.email,
         phone: formData.phone,
+        practiceArea: formData.practiceArea,
         subject: `${formData.practiceArea}: ${formData.subject}`,
         details: formData.details,
+        preferredMode: formData.mode,
+        preferredDate: formData.preferredDate || "Earliest available",
+        urgency: formData.urgency,
         metadata: {
           practiceArea: formData.practiceArea,
           consultationTopic: formData.subject,

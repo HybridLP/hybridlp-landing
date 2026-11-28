@@ -83,7 +83,7 @@ export default function ConglomerateForm({ structure, onSuccess }: Props) {
         additionalNotes,
       });
 
-      await serviceRequestService.submit(payload);
+      await serviceRequestService.submitBusinessRegistration(payload);
 
       onSuccess({
         fullName: directors[0]?.fullName || shareholders[0]?.fullName,

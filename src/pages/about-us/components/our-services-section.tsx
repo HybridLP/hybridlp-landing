@@ -1,11 +1,11 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState, useEffect, TouchEvent } from "react";
-import consultationImg from "../../../assets/service-consultation.png";
+import consultationImg from "../../../assets/service-consultation.jpeg";
 import documentationImg from "../../../assets/service-documentation.png";
-import disputeImg from "../../../assets/service-dispute.png";
-import researchImg from "../../../assets/service-research.png";
+import disputeImg from "../../../assets/service-dispute.jpeg";
+import researchImg from "../../../assets/service-research.jpeg";
 import advocacyImg from "../../../assets/service-advocacy.png";
-import proBonoImg from "../../../assets/service-pro-bono.png";
+import proBonoImg from "../../../assets/service-pro-bono.jpeg";
 
 export default () => {
   const [currentSlide, setCurrentSlide] = useState(0);

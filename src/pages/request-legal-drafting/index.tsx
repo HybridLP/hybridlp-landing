@@ -40,11 +40,13 @@ export default function RequestLegalDrafting() {
     setLoading(true);
 
     try {
-      await serviceRequestService.submit({
-        type: "legal_drafting",
+      await serviceRequestService.submitLegalDrafting({
         fullName: formData.fullName,
         email: formData.email,
         phone: formData.phone,
+        documentType: formData.documentType,
+        documentTitle: formData.subject,
+        requestedTurnaround: formData.turnaround,
         subject: `${formData.documentType}: ${formData.subject}`,
         details: formData.details,
         metadata: {

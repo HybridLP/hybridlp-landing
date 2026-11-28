@@ -72,7 +72,7 @@ export default function CompanySharesForm({ structure, onSuccess }: Props) {
         additionalNotes,
       });
 
-      await serviceRequestService.submit(payload);
+      await serviceRequestService.submitBusinessRegistration(payload);
 
       onSuccess({
         fullName: firstDirector.fullName || firstShareholder.fullName,

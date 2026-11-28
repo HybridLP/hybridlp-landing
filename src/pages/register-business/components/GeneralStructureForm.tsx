@@ -38,8 +38,8 @@ export default function GeneralStructureForm({ structure, onSuccess }: Props) {
     setLoading(true);
 
     try {
-      await serviceRequestService.submit({
-        type: "business_registration",
+      await serviceRequestService.submitBusinessRegistration({
+        structure: structure.shortName,
         fullName: formData.fullName,
         email: formData.email,
         phone: formData.phone,

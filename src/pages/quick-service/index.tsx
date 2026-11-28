@@ -35,11 +35,13 @@ export default function QuickServicePage() {
     setError(null);
     setLoading(true);
     try {
-      await serviceRequestService.submit({
-        type: "quick_service",
+      await serviceRequestService.submitQuickService({
         fullName: form.fullName,
         email: form.email,
         phone: form.phone,
+        serviceCategory: selected.label,
+        serviceId: selected.id,
+        urgency: form.timeline,
         subject: selected.label,
         details: form.details,
         metadata: {
