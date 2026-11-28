@@ -81,4 +81,11 @@ export const QUICK_SERVICES: QuickServiceOption[] = [
     hint: "Structured written legal advice on a specific question.",
     promptPlaceholder: "Outline the facts and the exact legal question(s) you need our written opinion on...",
   },
+  {
+    id: "preparing_affidavit",
+    label: " Affidavit Drafting",
+    hint: "Drafting and reviewing sworn statements for legal proceedings.",
+    promptPlaceholder: "Describe the purpose of the affidavit and the facts to be included...",
+  },
+  
 ];
