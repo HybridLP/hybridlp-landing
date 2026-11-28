@@ -93,8 +93,8 @@ export default function LegalChatbot() {
         }));
 
       const response = await axios.post(
-        // "https://api.hybridlp.com/api/chatbot/message",
-        "http://localhost:3000/api/chatbot/message",
+        "https://api.hybridlp.com/api/chatbot/message",
+        
 
         {
           message: userText,
