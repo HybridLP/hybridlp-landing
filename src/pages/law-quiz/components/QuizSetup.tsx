@@ -1,0 +1,119 @@
+import { Play, Scale, Shuffle } from "lucide-react";
+
+interface Props {
+  subjects: string[];
+  totalQuestions: number;
+  selectedSubject: string;
+  questionCount: number;
+  loading: boolean;
+  onSubjectChange: (subj: string) => void;
+  onCountChange: (count: number) => void;
+  onStart: () => void;
+}
+
+const COUNTS = [5, 10, 15, 20];
+
+export default function QuizSetup({
+  subjects,
+  totalQuestions,
+  selectedSubject,
+  questionCount,
+  loading,
+  onSubjectChange,
+  onCountChange,
+  onStart,
+}: Props) {
+  return (
+    <div className="bg-[#0F1B33]/80 backdrop-blur-sm border border-[#B89900]/25 rounded-2xl p-6 md:p-10 shadow-2xl space-y-8 lato-regular">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-300">
+        <div className="bg-[#000A1D]/70 border border-white/10 rounded-xl p-4 flex items-start gap-3">
+          <div className="p-2 rounded-lg bg-[#715E00]/25 border border-[#825900] text-[#DED08A] shrink-0">
+            <Scale className="w-4 h-4" />
+          </div>
+          <div>
+            <p className="font-semibold text-white inter-font">Nigerian Bar &amp; LL.B. Standard</p>
+            <p className="text-xs text-gray-400 mt-1 leading-relaxed">
+              1999 CFRN, Evidence Act 2011, CAMA 2020, Land Use Act, ACJA 2015, Criminal Code &amp; RPC.
+            </p>
+          </div>
+        </div>
+        <div className="bg-[#000A1D]/70 border border-white/10 rounded-xl p-4 flex items-start gap-3">
+          <div className="p-2 rounded-lg bg-[#715E00]/25 border border-[#825900] text-[#DED08A] shrink-0">
+            <Shuffle className="w-4 h-4" />
+          </div>
+          <div>
+            <p className="font-semibold text-white inter-font">Unpredictable CSPRNG Shuffle</p>
+            <p className="text-xs text-gray-400 mt-1 leading-relaxed">
+              Questions, subject order, and A–D options are cryptographically randomized on every run.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label className="block text-sm font-semibold text-white inter-font mb-3">
+          Select Practice Area ({totalQuestions} questions available)
+        </label>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button
+            type="button"
+            onClick={() => onSubjectChange("all")}
+            className={`text-left px-4 py-3.5 rounded-xl border text-sm transition-all cursor-pointer ${
+              selectedSubject === "all"
+                ? "bg-[#1D1D1D] border-l-4 border-[#DED08A] text-white font-semibold"
+                : "bg-[#000A1D]/60 border-white/10 text-gray-300 hover:border-[#B89900]/40"
+            }`}
+          >
+            All Subjects (Mixed Bar Prep)
+          </button>
+          {subjects.map((subj) => (
+            <button
+              key={subj}
+              type="button"
+              onClick={() => onSubjectChange(subj)}
+              className={`text-left px-4 py-3.5 rounded-xl border text-sm transition-all cursor-pointer ${
+                selectedSubject === subj
+                  ? "bg-[#1D1D1D] border-l-4 border-[#DED08A] text-white font-semibold"
+                  : "bg-[#000A1D]/60 border-white/10 text-gray-300 hover:border-[#B89900]/40"
+              }`}
+            >
+              {subj}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <label className="block text-sm font-semibold text-white inter-font mb-3">
+          Session Length
+        </label>
+        <div className="grid grid-cols-4 gap-3">
+          {COUNTS.map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => onCountChange(c)}
+              className={`py-2.5 rounded-xl border text-sm font-medium transition-all cursor-pointer ${
+                questionCount === c
+                  ? "bg-[#715E00]/30 border-[#DED08A] text-[#DED08A] font-semibold"
+                  : "bg-[#000A1D]/60 border-white/10 text-gray-300 hover:border-[#B89900]/40"
+              }`}
+            >
+              {c} Qs
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <button
+        type="button"
+        disabled={loading}
+        onClick={onStart}
+        className="w-full py-3.5 px-6 rounded-lg bg-linear-to-br from-[#C8A702] via-[#A97D00] to-[#824E00] text-white font-semibold text-base hover:opacity-90 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 shadow-lg"
+      >
+        <Play className="w-4 h-4" />
+        <span>{loading ? "Shuffling Questions..." : "Start Shuffled Quiz"}</span>
+      </button>
+    </div>
+  );
+}

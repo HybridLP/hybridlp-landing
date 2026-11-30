@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { X, Send } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import axios from "axios";
+import api from "../../utils/api";
 import logo from "../../assets/logo/favIcon.png";
 import robot from "../../assets/robot.png";
 
@@ -92,10 +92,8 @@ export default function LegalChatbot() {
           content: m.text,
         }));
 
-      const response = await axios.post(
-        "https://api.hybridlp.com/api/chatbot/message",
-        
-
+      const response = await api.post(
+        "/chatbot/message",
         {
           message: userText,
           conversationHistory: history,

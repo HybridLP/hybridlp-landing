@@ -15,6 +15,7 @@ import RegisterBusiness from "./pages/register-business";
 import RequestLegalDrafting from "./pages/request-legal-drafting";
 import BookConsultation from "./pages/book-consultation";
 import QuickServicePage from "./pages/quick-service";
+import LawQuizPage from "./pages/law-quiz";
 
 const routes = createBrowserRouter([
   {
@@ -40,6 +41,10 @@ const routes = createBrowserRouter([
       {
         path: "consultation",
         Component: BookConsultation,
+      },
+      {
+        path: "law-quiz",
+        Component: LawQuizPage,
       },
       {
         path: "remuneration",
