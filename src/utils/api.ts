@@ -4,12 +4,10 @@ const isLocalhost =
   typeof window !== "undefined" &&
   (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
 
-const baseURL =
-  import.meta.env.VITE_API_URL ||
-  (isLocalhost ? "/api" : "https://api.hybridlp.com/api");
+
 
 const api = axios.create({
-  baseURL,
+  baseURL: "https://api.hybridlp.com/api",
   headers: {
     "Content-Type": "application/json",
   },
