@@ -21,8 +21,8 @@ const Header = () => {
         <NavLink to="/" className="shrink-0">
           <img src={logo} alt="Hybridlp" className="w-34 md:w-30 lg:w-36 xl:w-40" />
         </NavLink>
-        <div className="hidden md:flex items-center gap-2 lg:gap-4 mr-1 lg:mr-4 lato-regular">
-          <div className="flex items-baseline space-x-1 lg:space-x-4 xl:space-x-8">
+        <div className="hidden md:flex items-center gap-2 lg:gap-4 mr-1 lg:mr-4 lato-regular lg:ml-6">
+          <div className="flex items-baseline space-x-1 lg:space-x-3">
             {navItems.map((item) => (
               <NavLink
                 key={item.name}
