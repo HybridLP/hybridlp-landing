@@ -1,27 +1,31 @@
-import { Play, Scale, Shuffle } from "lucide-react";
+import { Calendar, Play, Scale, Shuffle } from "lucide-react";
 
 interface Props {
   subjects: string[];
   totalQuestions: number;
+  dailyCount: number;
   selectedSubject: string;
   questionCount: number;
   loading: boolean;
   onSubjectChange: (subj: string) => void;
   onCountChange: (count: number) => void;
   onStart: () => void;
+  onOpenDaily: () => void;
 }
 
-const COUNTS = [5, 10, 15, 20];
+const COUNTS = [5, 10, 25, 50];
 
 export default function QuizSetup({
   subjects,
   totalQuestions,
+  dailyCount,
   selectedSubject,
   questionCount,
   loading,
   onSubjectChange,
   onCountChange,
   onStart,
+  onOpenDaily,
 }: Props) {
   return (
     <div className="bg-[#0F1B33]/80 backdrop-blur-sm border border-[#B89900]/25 rounded-2xl p-6 md:p-10 shadow-2xl space-y-8 lato-regular">
@@ -31,9 +35,9 @@ export default function QuizSetup({
             <Scale className="w-4 h-4" />
           </div>
           <div>
-            <p className="font-semibold text-white inter-font">Nigerian Bar &amp; LL.B. Standard</p>
+            <p className="font-semibold text-white inter-font">Nigerian Law &amp; Everyday Rights</p>
             <p className="text-xs text-gray-400 mt-1 leading-relaxed">
-              1999 CFRN, Evidence Act 2011, CAMA 2020, Land Use Act, ACJA 2015, Criminal Code &amp; RPC.
+              Practical rights for everyone &amp; core Nigerian statutes — 1999 CFRN, Police Act 2020, Tenancy, FCCPA 2018, Evidence Act, CAMA 2020 &amp; RPC.
             </p>
           </div>
         </div>
@@ -50,6 +54,31 @@ export default function QuizSetup({
         </div>
       </div>
 
+      {dailyCount > 0 && (
+        <div className="bg-[#000A1D]/70 border border-[#B89900]/35 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <div className="p-2 rounded-lg bg-[#715E00]/25 border border-[#825900] text-[#DED08A] shrink-0">
+              <Calendar className="w-4 h-4" />
+            </div>
+            <div>
+              <p className="font-semibold text-white inter-font">
+                Daily Legal Challenge &middot; Day 001 (Know Your Rights)
+              </p>
+              <p className="text-xs text-gray-400 mt-1">
+                One day. One question. One legal lesson. Test {dailyCount} everyday Nigerian legal scenarios.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onOpenDaily}
+            className="shrink-0 px-5 py-2.5 rounded-lg bg-[#715E00]/30 border border-[#DED08A] text-[#DED08A] text-sm font-semibold hover:bg-[#715E00]/50 transition-all cursor-pointer"
+          >
+            Take Daily Challenge
+          </button>
+        </div>
+      )}
+
       <div>
         <label className="block text-sm font-semibold text-white inter-font mb-3">
           Select Practice Area ({totalQuestions} questions available)
@@ -64,7 +93,7 @@ export default function QuizSetup({
                 : "bg-[#000A1D]/60 border-white/10 text-gray-300 hover:border-[#B89900]/40"
             }`}
           >
-            All Subjects (Mixed Bar Prep)
+            All Subjects (Mixed Law &amp; Rights)
           </button>
           {subjects.map((subj) => (
             <button

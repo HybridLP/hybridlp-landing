@@ -1,5 +1,3 @@
-import { QUIZ_FAQS } from "./components/QuizSeoSection";
-
 export const QUIZ_STRUCTURED_DATA = {
   "@context": "https://schema.org",
   "@graph": [
@@ -7,9 +5,9 @@ export const QUIZ_STRUCTURED_DATA = {
       "@type": "WebPage",
       "@id": "https://hybridlp.com/law-quiz#webpage",
       url: "https://hybridlp.com/law-quiz",
-      name: "Daily Legal Challenge & Nigerian Law Quiz | HybridLP",
+      name: "Nigerian Law Quiz & Daily Legal Challenge | HybridLP",
       description:
-        "Test your knowledge of Nigerian law with Hybrid LP's Daily Legal Challenge and Bar & LL.B. quiz covering the 1999 CFRN, Police Act 2020, ACJA 2015, Evidence Act 2011 & CAMA 2020.",
+        "Learn Nigerian law and test your legal knowledge — designed for everyday citizens wanting to know their rights, law students, and practitioners.",
       inLanguage: "en-NG",
     },
     {
@@ -19,26 +17,18 @@ export const QUIZ_STRUCTURED_DATA = {
         {
           "@type": "ListItem",
           position: 2,
-          name: "Daily Legal Challenge & Law Quiz",
+          name: "Nigerian Law Quiz & Daily Legal Challenge",
           item: "https://hybridlp.com/law-quiz",
         },
       ],
     },
     {
       "@type": "Quiz",
-      name: "Hybrid LP Daily Legal Challenge & Nigerian Law Quiz",
+      name: "Hybrid LP Nigerian Law Quiz & Daily Legal Challenge",
       description:
-        "One day. One question. One legal lesson. Practical Nigerian legal awareness and Bar exam preparation backed by verified statutory authorities.",
-      educationalLevel: "Law Students & Public Legal Literacy",
+        "Cryptographically shuffled Nigerian legal questions and Daily Legal Challenge scenarios for citizens, law students, and practitioners.",
+      educationalLevel: "General Public, Law Students & Legal Practitioners",
       provider: { "@type": "Organization", name: "HybridLP", url: "https://hybridlp.com" },
-    },
-    {
-      "@type": "FAQPage",
-      mainEntity: QUIZ_FAQS.map((f) => ({
-        "@type": "Question",
-        name: f.question,
-        acceptedAnswer: { "@type": "Answer", text: f.answer },
-      })),
     },
   ],
 };
