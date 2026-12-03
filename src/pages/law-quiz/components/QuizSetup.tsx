@@ -1,4 +1,7 @@
-import { Calendar, Play, Scale, Shuffle } from "lucide-react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Calendar, Play, Scale, Share2, Shuffle } from "lucide-react";
+import { buildQuizShareUrl, shareQuizContent } from "../shareQuiz";
 
 interface Props {
   subjects: string[];
@@ -27,6 +30,22 @@ export default function QuizSetup({
   onStart,
   onOpenDaily,
 }: Props) {
+  const [copied, setCopied] = useState(false);
+
+  const handleShareQuiz = async () => {
+    const label = selectedSubject === "all" ? "Nigerian Law & Citizen Rights" : selectedSubject;
+    const url = buildQuizShareUrl({ subject: selectedSubject, count: questionCount });
+    const status = await shareQuizContent({
+      title: "HybridLP Nigerian Law Quiz",
+      text: `Test your knowledge of ${label} (${questionCount} questions) on the HybridLP Nigerian Law Quiz — designed for everyday citizens & law students:`,
+      url,
+    });
+    if (status === "copied") {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    }
+  };
+
   return (
     <div className="bg-[#0F1B33]/80 backdrop-blur-sm border border-[#B89900]/25 rounded-2xl p-6 md:p-10 shadow-2xl space-y-8 lato-regular">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-300">
@@ -134,15 +153,34 @@ export default function QuizSetup({
         </div>
       </div>
 
-      <button
-        type="button"
-        disabled={loading}
-        onClick={onStart}
-        className="w-full py-3.5 px-6 rounded-lg bg-linear-to-br from-[#C8A702] via-[#A97D00] to-[#824E00] text-white font-semibold text-base hover:opacity-90 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 shadow-lg"
-      >
-        <Play className="w-4 h-4" />
-        <span>{loading ? "Shuffling Questions..." : "Start Shuffled Quiz"}</span>
-      </button>
+      <div className="flex flex-col sm:flex-row gap-3">
+        <button
+          type="button"
+          disabled={loading}
+          onClick={onStart}
+          className="flex-1 py-3.5 px-6 rounded-lg bg-linear-to-br from-[#C8A702] via-[#A97D00] to-[#824E00] text-white font-semibold text-base hover:opacity-90 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 shadow-lg"
+        >
+          <Play className="w-4 h-4" />
+          <span>{loading ? "Shuffling Questions..." : "Start Shuffled Quiz"}</span>
+        </button>
+        <button
+          type="button"
+          onClick={handleShareQuiz}
+          className="py-3.5 px-5 rounded-lg border border-[#DED08A]/45 text-[#DED08A] font-semibold text-sm hover:bg-[#B89900]/10 transition-all flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <Share2 className="w-4 h-4" />
+          <span>{copied ? "Quiz Link Copied!" : "Share Quiz Link"}</span>
+        </button>
+      </div>
+
+      <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400">
+        <span>
+          Powered by <strong className="text-[#DED08A]">HybridLP</strong> &mdash; Your Digital Law Office for Consultations, Briefs &amp; Legal Drafting.
+        </span>
+        <Link to="/quick-service" className="text-[#DED08A] font-semibold hover:underline shrink-0">
+          Explore HybridLP Services &rarr;
+        </Link>
+      </div>
     </div>
   );
 }

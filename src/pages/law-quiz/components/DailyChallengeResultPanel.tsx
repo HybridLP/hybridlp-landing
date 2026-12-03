@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { BookOpen, CheckCircle2, RotateCcw, Share2, XCircle } from "lucide-react";
 import type { DailyChallengeResult } from "../../../services/quizService";
 
@@ -36,7 +37,7 @@ export default function DailyChallengeResultPanel({ result, copied, onShare, onB
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#DED08A] hover:underline cursor-pointer"
         >
           <Share2 className="w-3.5 h-3.5" />
-          <span>{copied ? "Copied" : "Challenge a Friend"}</span>
+          <span>{copied ? "Link Copied!" : "Challenge a Friend"}</span>
         </button>
       </div>
 
@@ -55,7 +56,28 @@ export default function DailyChallengeResultPanel({ result, copied, onShare, onB
         </ul>
       </div>
 
-      <div className="pt-2">
+      {/* HybridLP Marketing Prompt */}
+      <div className="bg-[#000A1D]/80 border border-[#B89900]/30 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+          <strong className="text-white">Facing a legal issue like this?</strong> Speak with verified Nigerian lawyers or manage your case online with HybridLP.
+        </p>
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <Link
+            to="/book-consultation"
+            className="px-4 py-2 rounded-lg bg-linear-to-br from-[#C8A702] via-[#A97D00] to-[#824E00] text-white text-xs font-semibold hover:opacity-90"
+          >
+            Consult a Lawyer
+          </Link>
+          <Link
+            to="/quick-service"
+            className="px-4 py-2 rounded-lg border border-[#DED08A]/50 text-[#DED08A] text-xs font-semibold hover:bg-[#B89900]/10"
+          >
+            Legal Services
+          </Link>
+        </div>
+      </div>
+
+      <div className="pt-1">
         <button
           type="button"
           onClick={onBack}

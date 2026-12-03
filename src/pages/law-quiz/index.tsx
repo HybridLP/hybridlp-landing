@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { AlertCircle } from "lucide-react";
 import bgProp from "../../assets/bg-property.png";
 import SEO from "../../components/widgets/seo";
@@ -16,16 +17,23 @@ import QuizResults from "./components/QuizResults";
 import { QUIZ_STRUCTURED_DATA } from "./quizStructuredData";
 
 export default function LawQuizPage() {
-  const [dailyMode, setDailyMode] = useState<boolean>(false);
+  const [searchParams] = useSearchParams();
+  const initialMode = searchParams.get("mode") === "daily";
+  const initialDay = Math.max(1, Number(searchParams.get("day")) || 1);
+  const initialSubject = searchParams.get("subject") || "all";
+  const rawCount = Number(searchParams.get("count"));
+  const initialCount = [5, 10, 25, 50].includes(rawCount) ? rawCount : 10;
+
+  const [dailyMode, setDailyMode] = useState<boolean>(initialMode);
   const [dailyChallenges, setDailyChallenges] = useState<DailyChallenge[]>([]);
-  const [activeDay, setActiveDay] = useState<number>(1);
+  const [activeDay, setActiveDay] = useState<number>(initialDay);
   const [dailyLoading, setDailyLoading] = useState<boolean>(false);
   const [dailyResults, setDailyResults] = useState<Record<number, DailyChallengeResult>>({});
 
   const [subjects, setSubjects] = useState<string[]>([]);
   const [totalBank, setTotalBank] = useState<number>(250);
-  const [selectedSubject, setSelectedSubject] = useState<string>("all");
-  const [questionCount, setQuestionCount] = useState<number>(10);
+  const [selectedSubject, setSelectedSubject] = useState<string>(initialSubject);
+  const [questionCount, setQuestionCount] = useState<number>(initialCount);
 
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
@@ -48,7 +56,7 @@ export default function LawQuizPage() {
     setDailyLoading(true);
     quizService.getDailyChallenges().then((daily) => {
       setDailyChallenges(daily.challenges);
-      setActiveDay(daily.activeDay);
+      if (!searchParams.get("day")) setActiveDay(daily.activeDay);
     }).catch(() => {}).finally(() => setDailyLoading(false));
   }, []);
 
@@ -148,6 +156,7 @@ export default function LawQuizPage() {
         ) : result ? (
           <QuizResults
             result={result}
+            selectedSubject={selectedSubject}
             onPlayAgain={handleStart}
             onChangeSetup={() => {
               setSessionId(null);

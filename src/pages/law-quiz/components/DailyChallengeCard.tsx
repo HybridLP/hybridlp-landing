@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowLeft, CheckCircle2, Share2 } from "lucide-react";
 import type { DailyChallenge, DailyChallengeResult } from "../../../services/quizService";
+import { buildQuizShareUrl, shareQuizContent } from "../shareQuiz";
 import DailyChallengeResultPanel from "./DailyChallengeResultPanel";
 
 interface Props {
@@ -33,17 +34,15 @@ export default function DailyChallengeCard({
 
   const handleShare = async () => {
     if (!current) return;
-    const text = `Hybrid LP | Daily Legal Challenge • ${current.code}\n\n${current.scenario}\n\n${current.promptTitle}\nhttps://hybridlp.com/law-quiz`;
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: `Daily Legal Challenge • Day ${current.code}`, text, url: "https://hybridlp.com/law-quiz" });
-      } else {
-        await navigator.clipboard.writeText(text);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2500);
-      }
-    } catch {
-      // Ignore cancelled share
+    const url = buildQuizShareUrl({ mode: "daily", day: current.dayNumber });
+    const status = await shareQuizContent({
+      title: `HybridLP Daily Legal Challenge • Day ${current.code}`,
+      text: `HybridLP Daily Legal Challenge • Day ${current.code} (${current.theme})\n\n${current.scenario}\n\n${current.promptTitle}\nThink you know Nigerian law? Answer here:`,
+      url,
+    });
+    if (status === "copied") {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
     }
   };
 
