@@ -9,6 +9,7 @@ interface SEOProps {
   canonical?: string;
   ogType?: string;
   ogImage?: string;
+  ogImageAlt?: string;
   twitterCard?: string;
   structuredData?: object;
 }
@@ -17,51 +18,55 @@ const SEO: React.FC<SEOProps> = ({
   title,
   description,
   keywords,
-  robots = "index, follow",
+  robots = "index, follow, max-image-preview:large, max-snippet:-1",
   canonical,
   ogType = "website",
-  ogImage = "https://hybridlp.com/og-image.jpg",
+  ogImage = "https://hybridlp.com/og-image.png",
+  ogImageAlt = "HybridLP — Gigs x Geeks: Let's find Legal solutions",
   twitterCard = "summary_large_image",
   structuredData,
 }) => {
   const siteTitle =
-    "HybridLP - Your Legal Network | Digital Law Office Platform";
+    "HybridLP - Your Legal Network | Legal Solutions & Digital Law Office";
   const defaultDescription =
-    "Access expert legal support without delays. Manage & monitor case progress, collaborate with seasoned professionals in one secure, intelligent digital law office.";
+    "Gigs x Geeks — Let's find Legal solutions. Where there is a right, there is a remedy. Connect with vetted Nigerian lawyers and manage your case seamlessly on HybridLP.";
 
   const fullTitle = title ? `${title} | HybridLP` : siteTitle;
+  const resolvedDesc = description || defaultDescription;
+  const resolvedUrl = canonical || "https://hybridlp.com/";
 
   return (
     <Helmet>
-      {/* Basic Meta Tags */}
       <title>{fullTitle}</title>
-      <meta name="description" content={description || defaultDescription} />
+      <meta name="description" content={resolvedDesc} />
       {keywords && <meta name="keywords" content={keywords} />}
       <meta name="robots" content={robots} />
       {canonical && <link rel="canonical" href={canonical} />}
+      {canonical && <link rel="alternate" hrefLang="en-NG" href={canonical} />}
+      {canonical && <link rel="alternate" hrefLang="x-default" href={canonical} />}
 
-      {/* Open Graph / Facebook */}
       <meta property="og:site_name" content="HybridLP" />
       <meta property="og:locale" content="en_NG" />
       <meta property="og:type" content={ogType} />
       <meta property="og:title" content={fullTitle} />
-      <meta
-        property="og:description"
-        content={description || defaultDescription}
-      />
+      <meta property="og:description" content={resolvedDesc} />
       <meta property="og:image" content={ogImage} />
-      <meta property="og:url" content={canonical || "https://hybridlp.com/"} />
+      <meta property="og:image:secure_url" content={ogImage} />
+      <meta property="og:image:type" content="image/png" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={ogImageAlt} />
+      <meta property="og:url" content={resolvedUrl} />
 
-      {/* Twitter */}
       <meta name="twitter:card" content={twitterCard} />
+      <meta name="twitter:site" content="@HybridLP" />
+      <meta name="twitter:creator" content="@HybridLP" />
+      <meta name="twitter:url" content={resolvedUrl} />
       <meta name="twitter:title" content={fullTitle} />
-      <meta
-        name="twitter:description"
-        content={description || defaultDescription}
-      />
+      <meta name="twitter:description" content={resolvedDesc} />
       <meta name="twitter:image" content={ogImage} />
+      <meta name="twitter:image:alt" content={ogImageAlt} />
 
-      {/* Structured Data */}
       {structuredData && (
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}

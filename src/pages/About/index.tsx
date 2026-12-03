@@ -11,8 +11,11 @@ export default () => {
   return (
     <>
       <SEO
-        title="Access Expert Legal Support"
-        description="HybridLP is your digital law office. Connect with expert legal practitioners and manage your case progress seamlessly."
+        title="Gigs x Geeks — Let's Find Legal Solutions"
+        description="Gigs x Geeks — Let's find Legal solutions. Where there is a right, there is a remedy. Connect with vetted Nigerian lawyers and manage your case progress seamlessly on HybridLP."
+        canonical="https://hybridlp.com/"
+        ogImage="https://hybridlp.com/og-image.png"
+        ogImageAlt="HybridLP Hero Preview — Gigs x Geeks: Let's find Legal solutions"
       />
       <Hero />
       <main className="flex flex-col py-0 lg:px-32- bg-inherit text-white">

@@ -20,13 +20,7 @@ export default () => {
             Legal Experts
           </h1> */}
           <h1 className="text-[#B89900] inter-font text-center text-4xl lg:text-[56px] whitespace-wrap font-bold leading-tight">
-            Gigs
-          </h1>
-          <h1 className="text-[#333333] inter-font text-center text-4xl lg:text-[56px] whitespace-wrap font-bold leading-tight">
-            x
-          </h1>
-          <h1 className="text-[#B89900] inter-font text-center text-4xl lg:text-[56px] whitespace-wrap font-bold leading-tight">
-            Geeks
+            Gigs <span className="text-[#333333]">x</span> Geeks
           </h1>
         </div>
 
@@ -54,23 +48,23 @@ export default () => {
           <div className="inline-flex relative ">
             <img
               src={alhaja}
-              className="size-11 rounded-full object-center object-cover  ml-0"
-              alt=""
+              className="size-11 rounded-full object-center object-cover ml-0"
+              alt="Verified Nigerian legal practitioner on HybridLP"
             />
             <img
               src={lawyerImage2}
-              className="size-11 rounded-full object-center object-cover  -ml-4"
-              alt=""
+              className="size-11 rounded-full object-center object-cover -ml-4"
+              alt="Nigerian legal counsel on HybridLP"
             />
             <img
               src={chibugor}
-              className="size-11 rounded-full object-center object-cover  -ml-4"
-              alt=""
+              className="size-11 rounded-full object-center object-cover -ml-4"
+              alt="HybridLP network lawyer"
             />
             <img
               src={thomas}
-              className="size-11 rounded-full object-center object-cover  -ml-4"
-              alt=""
+              className="size-11 rounded-full object-center object-cover -ml-4"
+              alt="Legal specialist on HybridLP"
             />
           </div>
           <p className="text-black text-center font-regular lato-regular text-[16px] md:text-[18px] lg:text-[20px] italic w-fit my-4 md:my-6 lg:my-8 px-4 md:px-0">
@@ -95,7 +89,7 @@ export default () => {
         </div>
       </div>
       <div className=" hidden md:flex w-full mb-0 pb-0 md:pb-8 md:mb-4 px-8 lg:px-22.5 justify-center">
-        <img src={board} alt="" className="w-full max-w-full h-auto" />
+        <img src={board} alt="HybridLP Briefspace digital case management board" className="w-full max-w-full h-auto" />
       </div>
     </section>
   );

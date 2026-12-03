@@ -62,9 +62,9 @@ const WhySection = () => {
       </div>
 
       <div className="flex flex-col items-center gap-4 md:gap-6 mb-12 md:my-16 w-full md:max-w-178 mx-auto text-center">
-        <h1 className="text-white text-2xl md:text-[40px] inter-font font-semibold">
+        <h2 className="text-white text-2xl md:text-[40px] inter-font font-semibold">
           Why Choose Hybrid LP
-        </h1>
+        </h2>
         <p className="text-sm md:text-[20px] lato-regular text-gray-400">
           We transform your legal experience through a comprehensive and
           intelligent platform designed for an improved legal service delivery.

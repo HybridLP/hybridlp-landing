@@ -120,6 +120,8 @@ export default function LawQuizPage() {
         description="Explore Nigerian law for everyday citizens, law students, and practitioners — test your rights, Police Act 2020, CFRN 1999, tenancy, contracts, Evidence Act, CAMA 2020 & Daily Legal Challenges."
         keywords="Nigerian law quiz, know your rights Nigeria, Hybrid LP Daily Legal Challenge, Police Act 2020, ACJA 2015, Evidence Act 2011, CAMA 2020, Nigerian Law School"
         canonical="https://hybridlp.com/law-quiz"
+        ogImage="https://hybridlp.com/og-law-quiz.png"
+        ogImageAlt="HybridLP Nigerian Law Quiz & Daily Legal Challenge preview"
         structuredData={QUIZ_STRUCTURED_DATA}
       />
       <img src={bgProp} alt="" aria-hidden="true" className="pointer-events-none hidden lg:block absolute top-[8%] left-12 opacity-15" />

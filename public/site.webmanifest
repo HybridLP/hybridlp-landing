@@ -1,0 +1,21 @@
+{
+  "name": "HybridLP - Your Legal Network",
+  "short_name": "HybridLP",
+  "description": "Gigs x Geeks — Let's find Legal solutions. Access vetted Nigerian lawyers and manage legal matters in one secure digital law office.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000A1D",
+  "theme_color": "#000A1D",
+  "icons": [
+    {
+      "src": "/hybridlp-logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/hybridlp-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
