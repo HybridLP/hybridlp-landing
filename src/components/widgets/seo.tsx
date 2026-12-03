@@ -4,6 +4,8 @@ import { Helmet } from "react-helmet-async";
 interface SEOProps {
   title?: string;
   description?: string;
+  keywords?: string;
+  robots?: string;
   canonical?: string;
   ogType?: string;
   ogImage?: string;
@@ -14,6 +16,8 @@ interface SEOProps {
 const SEO: React.FC<SEOProps> = ({
   title,
   description,
+  keywords,
+  robots = "index, follow",
   canonical,
   ogType = "website",
   ogImage = "https://hybridlp.com/og-image.jpg",
@@ -32,9 +36,13 @@ const SEO: React.FC<SEOProps> = ({
       {/* Basic Meta Tags */}
       <title>{fullTitle}</title>
       <meta name="description" content={description || defaultDescription} />
+      {keywords && <meta name="keywords" content={keywords} />}
+      <meta name="robots" content={robots} />
       {canonical && <link rel="canonical" href={canonical} />}
 
       {/* Open Graph / Facebook */}
+      <meta property="og:site_name" content="HybridLP" />
+      <meta property="og:locale" content="en_NG" />
       <meta property="og:type" content={ogType} />
       <meta property="og:title" content={fullTitle} />
       <meta
