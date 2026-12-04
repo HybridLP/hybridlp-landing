@@ -9,9 +9,11 @@ interface Props {
   dailyCount: number;
   selectedSubject: string;
   questionCount: number;
+  username: string;
   loading: boolean;
   onSubjectChange: (subj: string) => void;
   onCountChange: (count: number) => void;
+  onUsernameChange: (username: string) => void;
   onStart: () => void;
   onOpenDaily: () => void;
 }
@@ -24,9 +26,11 @@ export default function QuizSetup({
   dailyCount,
   selectedSubject,
   questionCount,
+  username,
   loading,
   onSubjectChange,
   onCountChange,
+  onUsernameChange,
   onStart,
   onOpenDaily,
 }: Props) {
@@ -99,6 +103,23 @@ export default function QuizSetup({
       )}
 
       <div>
+        <label htmlFor="quiz-username" className="block text-sm font-semibold text-white inter-font mb-2">
+          Username
+        </label>
+        <input
+          id="quiz-username"
+          type="text"
+          autoComplete="username"
+          maxLength={50}
+          required
+          value={username}
+          onChange={(event) => onUsernameChange(event.target.value)}
+          placeholder="Enter your username"
+          className="w-full rounded-xl border border-white/15 bg-[#000A1D]/70 px-4 py-3 text-sm text-white placeholder:text-gray-500 focus:border-[#DED08A] focus:outline-none"
+        />
+      </div>
+
+      <div>
         <label className="block text-sm font-semibold text-white inter-font mb-3">
           Select Practice Area ({totalQuestions} questions available)
         </label>
@@ -156,7 +177,7 @@ export default function QuizSetup({
       <div className="flex flex-col sm:flex-row gap-3">
         <button
           type="button"
-          disabled={loading}
+          disabled={loading || !username.trim()}
           onClick={onStart}
           className="flex-1 py-3.5 px-6 rounded-lg bg-linear-to-br from-[#C8A702] via-[#A97D00] to-[#824E00] text-white font-semibold text-base hover:opacity-90 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 shadow-lg"
         >

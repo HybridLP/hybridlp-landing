@@ -81,6 +81,7 @@ export const quizService = {
   start: async (payload: {
     count: number;
     subject: string;
+    username: string;
     excludeIds?: string[];
   }): Promise<QuizStartResponse> => {
     const res = await api.post<{ success: boolean; data: QuizStartResponse }>("/quiz/start", payload);

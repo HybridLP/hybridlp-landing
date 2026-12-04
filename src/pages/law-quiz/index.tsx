@@ -34,6 +34,7 @@ export default function LawQuizPage() {
   const [totalBank, setTotalBank] = useState<number>(250);
   const [selectedSubject, setSelectedSubject] = useState<string>(initialSubject);
   const [questionCount, setQuestionCount] = useState<number>(initialCount);
+  const [username, setUsername] = useState("");
 
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
@@ -80,10 +81,21 @@ export default function LawQuizPage() {
   };
 
   const handleStart = async () => {
+    const trimmedUsername = username.trim();
+    if (!trimmedUsername) {
+      setError("Enter a username before starting the quiz.");
+      return;
+    }
+
     setError(null);
     setLoading(true);
     try {
-      const data = await quizService.start({ count: questionCount, subject: selectedSubject, excludeIds: recentIds });
+      const data = await quizService.start({
+        count: questionCount,
+        subject: selectedSubject,
+        excludeIds: recentIds,
+        username: trimmedUsername,
+      });
       setSessionId(data.sessionId);
       setQuestions(data.questions);
       setRecentIds(data.questions.map((q) => q.id));
@@ -184,9 +196,11 @@ export default function LawQuizPage() {
             dailyCount={dailyChallenges.length}
             selectedSubject={selectedSubject}
             questionCount={questionCount}
+            username={username}
             loading={loading}
             onSubjectChange={setSelectedSubject}
             onCountChange={setQuestionCount}
+            onUsernameChange={setUsername}
             onStart={handleStart}
             onOpenDaily={() => { setError(null); setDailyMode(true); }}
           />
