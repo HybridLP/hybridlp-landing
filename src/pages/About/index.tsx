@@ -4,7 +4,6 @@ import Hero from "../home/components/hero";
 import Highlights from "../home/components/highlights";
 import SharingBriefs from "../home/components/sharingBriefs";
 import Testimonials from "../home/components/testimonials";
-import QuickServicesSection from "./components/QuickServicesSection";
 import SEO from "../../components/widgets/seo";
 
 export default () => {
@@ -22,7 +21,6 @@ export default () => {
         <WhySection />
         <About />
         <SharingBriefs />
-        <QuickServicesSection />
         <Highlights />
         <Testimonials />
       </main>

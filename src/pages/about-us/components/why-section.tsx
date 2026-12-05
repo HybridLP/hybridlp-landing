@@ -3,6 +3,7 @@ import UserRadianceIcon from "./user-radiance-icon";
 import TrackingIcon from "./tracking-icon";
 import AssuranceIcon from "./assurance-icon";
 import OurServicesSection from "./our-services-section";
+import QuickServicesSection from "../../About/components/QuickServicesSection";
 
 const whySectionData = [
   {
@@ -91,6 +92,8 @@ const WhySection = () => {
           );
         })}
       </div>
+      <QuickServicesSection />
+
     </section>
   );
 };

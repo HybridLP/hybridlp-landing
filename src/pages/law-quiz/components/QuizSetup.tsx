@@ -85,10 +85,10 @@ export default function QuizSetup({
             </div>
             <div>
               <p className="font-semibold text-white inter-font">
-                Daily Legal Challenge &middot; Day 001 (Know Your Rights)
+                Daily Legal Challenge
               </p>
               <p className="text-xs text-gray-400 mt-1">
-                One day. One question. One legal lesson. Test {dailyCount} everyday Nigerian legal scenarios.
+                A new question each day. Test {dailyCount} everyday Nigerian legal scenarios.
               </p>
             </div>
           </div>
