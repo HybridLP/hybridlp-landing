@@ -14,7 +14,7 @@ export default function QuickServicesSection() {
           to="/quick-service"
           className="border border-[#CAA500] text-[#CAA500] hover:bg-[#CAA500]/10 text-sm md:text-base font-semibold py-3 px-6 rounded-lg transition-all duration-300 active:scale-95 whitespace-nowrap flex items-center gap-2"
         >
-          Explore Other Features
+          Explore Other Services
         </Link>
       </div>
     </section >
