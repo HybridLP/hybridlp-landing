@@ -3,7 +3,7 @@ import axios from "axios";
 
 
 const api = axios.create({
-  baseURL: "https://api.hybridlp.com/api",
+  baseURL: import.meta.env.DEV ? "/api" : "https://api.hybridlp.com/api",
   headers: {
     "Content-Type": "application/json",
   },

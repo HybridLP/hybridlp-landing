@@ -48,19 +48,8 @@ const WhySection = () => {
     <section className="px-6 md:px-8 lg:px-20 xl:px-38.25 pb-8 md:pb-16">
       <OurServicesSection />
 
-      {/* Not Sure What Legal Help You Need? Section */}
-      <div className="flex flex-col md:flex-row items-center justify-between bg-[#15233F] border border-gray-800 rounded-xl p-6 md:p-8 my-8 md:my-12 gap-4">
-        <h2 className="text-white text-xl md:text-2xl font-semibold inter-font text-center md:text-left">
-          Not Sure What Legal Help You Need?
-        </h2>
-        <a
-          href="https://app.hybridlp.com"
-          className="bg-linear-to-b from-[#CAA500] to-[#825900] text-white text-sm md:text-base font-semibold py-3 px-6 rounded-lg transition-all duration-300 active:scale-95 whitespace-nowrap hover:opacity-90 flex items-center gap-2"
-        >
-          Create a briefspace
-          {/* Tell Us About Your Matter */}
-        </a>
-      </div>
+      <QuickServicesSection />
+
 
       <div className="flex flex-col items-center gap-4 md:gap-6 mb-12 md:my-16 w-full md:max-w-178 mx-auto text-center">
         <h2 className="text-white text-2xl md:text-[40px] inter-font font-semibold">
@@ -92,8 +81,19 @@ const WhySection = () => {
           );
         })}
       </div>
-      <QuickServicesSection />
-
+      {/* Not Sure What Legal Help You Need? Section */}
+      <div className="flex flex-col md:flex-row items-center justify-between bg-[#15233F] border border-gray-800 rounded-xl p-6 md:p-8 mt-8 md:mt-12 gap-4">
+        <h2 className="text-white text-xl md:text-2xl font-semibold inter-font text-center md:text-left">
+          Not Sure What Legal Help You Need?
+        </h2>
+        <a
+          href="https://app.hybridlp.com"
+          className="bg-linear-to-b from-[#CAA500] to-[#825900] text-white text-sm md:text-base font-semibold py-3 px-6 rounded-lg transition-all duration-300 active:scale-95 whitespace-nowrap hover:opacity-90 flex items-center gap-2"
+        >
+          Create a briefspace
+          {/* Tell Us About Your Matter */}
+        </a>
+      </div>
     </section>
   );
 };

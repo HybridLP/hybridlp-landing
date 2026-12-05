@@ -114,8 +114,8 @@ export default () => {
               key={index}
               onClick={() => setCurrentSlide(index)}
               className={`transition-all duration-300 rounded-full cursor-pointer ${currentSlide === index
-                  ? "w-8 h-[3px] bg-white"
-                  : "w-2 h-2 bg-[#1E293B]"
+                ? "w-8 h-[3px] bg-white"
+                : "w-2 h-2 bg-[#1E293B]"
                 }`}
             />
           ))}
