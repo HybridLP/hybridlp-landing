@@ -141,7 +141,7 @@ export default function LawQuizPage() {
 
       <div className="max-w-4xl mx-auto relative z-10">
         <header className="text-center mb-10 mt-4">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold inter-font mb-4 bg-clip-text text-transparent bg-gradient-to-r from-white via-[#DED08A] to-white leading-tight">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold inter-font mb-4 bg-clip-text text-transparent bg-linear-to-r from-white via-[#DED08A] to-white leading-tight">
             HybridLP Law Quiz
           </h1>
           <p className="text-gray-300 text-base md:text-lg lato-regular max-w-2xl mx-auto leading-relaxed">

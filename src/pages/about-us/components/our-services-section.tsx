@@ -57,7 +57,7 @@ export default () => {
   };
 
   return (
-    <div className="relative w-full overflow-hidden md:min-h-[500px]">
+    <div className="relative w-full overflow-hidden md:min-h-125">
       {/* MOBILE VIEW */}
       <div className="md:hidden  w-full pb-12 flex flex-col items-center">
         {/* Mobile Badge */}
@@ -123,7 +123,7 @@ export default () => {
       </div>
 
       {/* DESKTOP & TABLET VIEW */}
-      <div className="hidden md:flex bg-[#15233F] group relative rounded-xl overflow-hidden md:min-h-[360px] lg:min-h-[448px] flex-col justify-center">
+      <div className="hidden md:flex bg-[#15233F] group relative rounded-xl overflow-hidden md:min-h-90 lg:min-h-[448px] flex-col justify-center">
         <div
           className="flex transition-transform duration-[600ms] ease-[cubic-bezier(0.25,1,0.5,1)] w-full"
           style={{ transform: `translateX(-${currentSlide * 100}%)` }}
